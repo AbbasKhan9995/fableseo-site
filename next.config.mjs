@@ -7,7 +7,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
-  allowedDevOrigins: ["*.vercel.run", "*.p2.mlaiworld.com", "localhost", "127.0.0.1"],
+  allowedDevOrigins: ["127.0.0.1", "*.vercel.run", "*.p2.mlaiworld.com"],
   turbopack: { root },
   outputFileTracingRoot: root,
 };

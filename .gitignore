@@ -25,5 +25,5 @@ yarn-error.log*
 # vercel
 .vercel
 
-# local agent files
-/.mlai/browser/
+# local workspace metadata
+.mlai/
