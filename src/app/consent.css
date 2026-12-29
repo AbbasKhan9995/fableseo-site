@@ -1,0 +1,9 @@
+.fa-settings{background:#f6f7f3;color:#182744;text-align:center;padding:16px;font:14px/1.5 "Manrope Variable",sans-serif}
+.fa-settings>button,.fa-settings a{text-decoration:underline;text-underline-offset:3px}
+.fa-settings aside{position:fixed;z-index:999;bottom:16px;right:16px;text-align:left;width:min(400px,calc(100vw - 32px));padding:20px;border:1px solid #cdd5e6;background:white;box-shadow:0 8px 32px #14214420;border-radius:20px;max-height:75svh;overflow:auto}
+.fa-settings strong{font-size:18px;font-weight:700}
+.fa-settings p{margin:8px 0 16px;color:#394760}
+.fa-settings aside div{display:flex;gap:8px}
+.fa-settings aside button{flex:1;padding:12px 4px;border-radius:24px;background:#204ce4;color:white;font-weight:600}
+.fa-settings button:focus-visible{outline:3px solid #126364;outline-offset:3px}
+.fa-settings button:hover{opacity:.85}
