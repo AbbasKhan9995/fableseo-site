@@ -45,7 +45,7 @@ export const orbit = {
   previewLabel: "Preview 01 / 03",
   ctaLabel: "Book a strategy call",
   ctaHref:
-    "mailto:hello@fableseo.com?subject=Strategy%20call%20with%20FableSEO",
+    "mailto:hi@fableseo.com?subject=Strategy%20call%20with%20FableSEO",
   footerTagline: "Search growth, told in plain English",
   footerNote:
     "Two brands at a time · No twelve-month lock-in · Every finding explained in a sentence you can repeat to your team.",
