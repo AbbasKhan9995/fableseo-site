@@ -52,13 +52,13 @@ export const orbit = {
   navLinks: [
     { label: "Signals", href: "#signals" },
     { label: "Model", href: "#model" },
-    { label: "Proof", href: "#proof" },
+    { label: "Example", href: "#proof" },
     { label: "FAQ", href: "#faq" },
   ],
   heroStats: [
-    { value: "86%", label: "Average index coverage" },
-    { value: "4.2 → 1.8", label: "Average position, priority clusters" },
-    { value: "3.1×", label: "Content velocity after week six" },
+    { value: "86%", label: "Index coverage" },
+    { value: "4.2 → 1.8", label: "Average rank" },
+    { value: "3×", label: "Publishing pace" },
   ],
   signals: [
     {
@@ -73,7 +73,7 @@ export const orbit = {
         "11 already inside the top ten",
         "Three new clusters enter the model every four weeks",
       ],
-      chart: [42, 41, 39, 36, 33, 30, 27, 24, 22, 20, 19, 18, 18],
+      chart: [4.2, 4.1, 3.9, 3.6, 3.3, 3, 2.7, 2.4, 2.2, 2, 1.9, 1.8],
       chartLabel: "Average position by week",
     },
     {
@@ -84,26 +84,26 @@ export const orbit = {
       metricLabel: "Index coverage across commercial pages",
       body: "The ring tightens as crawl waste disappears. You see the technical floor before it becomes a content problem, not after.",
       points: [
-        "Index coverage held above 84% from week two",
+        "Index coverage reached 85% in week ten",
         "Canonical and pagination debt cleared in 11 days",
         "Zero commercial templates dropped from the index",
       ],
-      chart: [61, 64, 68, 71, 74, 77, 79, 82, 84, 85, 86, 86, 87],
+      chart: [61, 64, 68, 71, 74, 77, 79, 82, 84, 85, 86, 86],
       chartLabel: "Index coverage by week",
     },
     {
       id: "velocity" as const,
       tab: "Content velocity",
       title: "Publishing as a visible trail",
-      metric: "3.1×",
-      metricLabel: "Useful pages shipped per sprint",
+      metric: "3×",
+      metricLabel: "Useful pages published per month",
       body: "Velocity is not volume for its own sake. The trail shows the pages that made a cluster stronger and the ones we deliberately left alone.",
       points: [
-        "From 4 useful pages a month to 12 by week six",
+        "From 4 useful pages a month to 12 by week twelve",
         "Every asset tied to a named cluster owner",
         "Refresh cadence set by decay signals, not guesswork",
       ],
-      chart: [4, 4, 5, 6, 7, 8, 9, 10, 10, 11, 12, 12, 13],
+      chart: [4, 4, 5, 6, 7, 8, 9, 10, 10, 11, 12, 12],
       chartLabel: "Useful pages shipped per month",
     },
   ],
@@ -111,7 +111,7 @@ export const orbit = {
     { value: "11", label: "Clusters on page one" },
     { value: "+74%", label: "Non-brand clicks" },
     { value: "86%", label: "Index coverage" },
-    { value: "3.1×", label: "Content velocity" },
+    { value: "3×", label: "Content velocity" },
   ],
   phases: [
     {

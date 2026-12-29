@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, Check } from "lucide-react";
 import { ConceptFooter } from "@/components/concept-footer";
 import { ConceptNav } from "@/components/concept-nav";
@@ -51,6 +51,23 @@ function initials(name: string) {
 }
 
 export function OrbitStagePage() {
+  const [week,setWeek] = useState(12);
+  const slogan = useRef<HTMLParagraphElement>(null);
+  useEffect(()=>{
+    const words=slogan.current?.querySelectorAll("span");
+    if(!words || !window.IntersectionObserver) return;
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(entry.isIntersecting){
+          const el=entry.target as HTMLElement;
+          el.classList.add("lit");
+          observer.unobserve(el);
+        }
+      }
+    },{rootMargin:"0px 0px -15% 0px"});
+    words.forEach(word=>observer.observe(word));
+    return ()=>observer.disconnect();
+  },[]);
   const [mode, setMode] = useState<OrbitMode>("all");
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const activeSignalId: SignalId = mode === "all" ? "ranks" : mode;
@@ -102,21 +119,17 @@ export function OrbitStagePage() {
               <Reveal>
                 <p className="eyebrow">
                   <span className="eyebrow-dot" aria-hidden />
-                  Search growth, rendered in 3D
+                  Technical SEO & content strategy
                 </p>
               </Reveal>
               <Reveal delay={70}>
                 <h1 id="orbit-title" className="display orbit-title">
-                  Rankings you can actually <em>watch move.</em>
+                  See where your <em>rankings move.</em>
                 </h1>
               </Reveal>
               <Reveal delay={130}>
                 <p className="lede orbit-lede">
-                  FableSEO turns search data into one living scene: keyword
-                  clusters in orbit, crawl health as a tightening ring, content
-                  velocity as a growing trail. Scroll once and your next twelve
-                  weeks of growth play out in front of you.
-                </p>
+                  FableSEO helps you spot pages Google misses, track topics gaining ground and decide what to publish next.</p>
               </Reveal>
               <Reveal delay={190}>
                 <div className="orbit-actions">
@@ -127,13 +140,13 @@ export function OrbitStagePage() {
                     {orbit.ctaLabel}
                   </a>
                   <a href="#signals" className="btn btn--ghost btn--lg">
-                    See the live model
+                    Explore the model
                     <ArrowDown size={17} strokeWidth={1.8} aria-hidden />
                   </a>
                 </div>
               </Reveal>
               <Reveal delay={250}>
-                <dl className="orbit-hero-stats">
+                <p className="sample-label">Sample outcomes · Week 12</p><dl className="orbit-hero-stats">
                   {orbit.heroStats.map((stat) => (
                     <div key={stat.label} className="orbit-hero-stat">
                       <dt className="stat-label">{stat.label}</dt>
@@ -148,7 +161,7 @@ export function OrbitStagePage() {
               <OrbitScene mode={mode} onModeChange={setMode} />
               <p className="stage-caption">
                 <span>Interactive model · 18 clusters</span>
-                <span>Week 12 projection</span>
+                <span>Illustrative data</span>
               </p>
             </Reveal>
           </div>
@@ -167,14 +180,11 @@ export function OrbitStagePage() {
                   Signal explorer
                 </p>
                 <h2 id="signals-title" className="display">
-                  One living model. <em>Three decisions.</em>
+                  What changed <em>this week?</em>
                 </h2>
               </div>
               <p className="lede">
-                Tap a signal to change the focus of the 3D model above and the
-                twelve-week shape below. These are the three questions worth
-                asking every Monday.
-              </p>
+                Choose a signal, then move the slider to compare weekly rankings, index coverage and publishing pace.</p>
             </div>
 
             <div className="orbit-explorer">
@@ -286,7 +296,14 @@ export function OrbitStagePage() {
                               </g>
                             ) : null,
                           )}
+                        <line x1={chart.points[week-1].x} x2={chart.points[week-1].x} y1="10" y2="210" stroke="currentColor" strokeDasharray="4 6" opacity=".55"/>
+                          <circle cx={chart.points[week-1].x} cy={chart.points[week-1].y} r="7" fill="var(--accent)" stroke="var(--bg)" strokeWidth="3"/>
                         </svg>
+                        <label className="week-control">
+                          <span>Week {week} of 12</span>
+                          <strong>{activeSignal.chart[week-1]}{signal.id==="crawl"?"%":signal.id==="velocity"?" pages / month":" avg. rank"}</strong>
+                          <input type="range" min="1" max="12" value={week} aria-label="Projection week" aria-valuetext={week+" of 12, "+activeSignal.chart[week-1]+" "+signal.chartLabel} onChange={e=>setWeek(Number(e.target.value))}/>
+                        </label>
                         <div className="chart-foot">
                           <span>Week 01 · {chartStart}</span>
                           <span>{signal.chartLabel}</span>
@@ -321,6 +338,10 @@ export function OrbitStagePage() {
           </div>
         </section>
 
+        <p className="shell statement" ref={slogan}>
+          {["See","what","changed.","Know","what","to","fix."].map((word,i)=>
+            <span key={i} style={{transitionDelay:(i*80)+"ms"}}>{i===3 && <br/>}{word}{" "}</span>)}
+        </p>
         <section id="model" className="section orbit-model" aria-labelledby="model-title">
           <div className="shell">
             <div className="section-head section-head--split">
@@ -371,10 +392,10 @@ export function OrbitStagePage() {
             <div className="section-head">
               <p className="eyebrow">
                 <span className="eyebrow-dot" aria-hidden />
-                Proof, not promises
+                Illustrative case study · Fictional client
               </p>
               <h2 id="proof-title" className="display">
-                What it looks like when <em>the orbit moves.</em>
+                How to read <em>the results.</em>
               </h2>
             </div>
 
@@ -460,7 +481,7 @@ export function OrbitStagePage() {
                   Next step
                 </p>
                 <h2 id="orbit-final-title" className="display orbit-final-title">
-                  Ready to watch your rankings <em>move?</em>
+                  What should you <em>fix first?</em>
                 </h2>
                 <p className="lede">
                   Bring your three hardest clusters. We will map them live and

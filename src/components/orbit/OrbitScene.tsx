@@ -238,7 +238,7 @@ export default function OrbitScene({ mode, onModeChange }: OrbitSceneProps) {
           const pathMaterial = new THREE.LineBasicMaterial({
             color: 0x8fbdb0,
             transparent: true,
-            opacity: 0.22,
+            opacity: 0.34,
             depthWrite: false,
           });
           rotor.add(new THREE.LineLoop(pathGeometry, pathMaterial));
@@ -289,7 +289,7 @@ export default function OrbitScene({ mode, onModeChange }: OrbitSceneProps) {
         world.add(ringGroup);
 
         const ringBaseMaterial = new THREE.MeshBasicMaterial({
-          color: 0x7894a4,
+          color: 0x95bfc9,
           transparent: true,
           opacity: 0.3,
         });
@@ -592,7 +592,7 @@ export default function OrbitScene({ mode, onModeChange }: OrbitSceneProps) {
         <div className="hud-top">
           <span className="hud-chip">
             <span className="hud-pulse" aria-hidden />
-            Live model
+            Demo model
           </span>
           <span className="hud-chip hud-chip--quiet">12-week projection</span>
         </div>

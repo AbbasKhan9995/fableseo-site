@@ -1049,3 +1049,59 @@
     width: 100%;
   }
 }
+
+/* Orbit preview */
+.concept--orbit{--font-display:var(--font-text);--card-radius:24px;--muted:#afbecb;--border:#233139}
+.concept--orbit .display,.concept--orbit .display em{font-weight:600;letter-spacing:-.055em;font-style:normal;text-wrap:balance}
+.concept--orbit .display{line-height:1.07}
+.orbit-hero::before{background:#070b10}
+.orbit-hero::after{opacity:.45}
+.concept--orbit .nav-inner{padding:8px 12px 8px 20px;background:#0d151be8;backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:40px;max-width:1080px}
+.concept--orbit .brand{font-weight:700;letter-spacing:-.045em}
+.orbit-hero{padding:128px 0 64px;min-height:min(100svh,960px)}
+.orbit-hero-grid{gap:48px}
+.orbit-copy .orbit-title{font-size:clamp(36px,5.1vw,72px);max-width:680px;margin-top:20px}
+.orbit-title em{display:block}
+.orbit-lede{max-width:44ch;margin-top:24px;font-size:18px}
+.orbit-actions{margin-top:32px}
+.orbit-copy .sample-label{font-size:12px;color:var(--muted);margin-top:40px;letter-spacing:.1em;text-transform:uppercase}
+.orbit-copy .orbit-hero-stats{margin-top:12px;padding-top:16px}
+.orbit-hero-stat .stat-label{font-size:12px}
+.orbit-hero-stat .stat-value{font-weight:600;letter-spacing:-.04em}
+.orbit-stage{background:#0a1319;box-shadow:inset 0 0 80px #071017;border-color:#2b4348}
+.orbit-stage .stage-tab,.stage-caption{font-size:12px}
+.orbit-stage .stage-tab[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.statement{font-size:clamp(36px,5vw,72px);font-weight:600;line-height:1.1;letter-spacing:-.055em;text-align:center;padding-block:96px}
+.statement span{color:var(--text);transition:opacity .55s cubic-bezier(.22,1,.36,1)}
+.statement span:nth-child(n+4){color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){.statement span:not(.lit){opacity:.32}}
+.week-control{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:14px;font-variant-numeric:tabular-nums;margin-block:16px}
+.week-control strong{color:var(--accent)}
+.week-control input{width:100%;grid-column:1/-1;accent-color:var(--accent);cursor:ew-resize;min-height:32px}
+.orbit-proof .case-quote{font-style:normal;font-weight:500}
+.concept--orbit :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.timeline-item,.chart-card,.case-panel{border-radius:20px}
+.timeline-item:hover{border-color:var(--accent)}
+@media(max-width:980px){
+.orbit-hero-grid{gap:32px}
+.orbit-copy{max-width:680px}
+.orbit-copy .orbit-title{font-size:clamp(36px,10vw,60px)}
+.orbit-stage-wrap{width:100%;max-width:620px;margin-inline:auto}
+}
+@media(max-width:640px){
+.concept--orbit .nav-inner{min-height:56px;padding:6px 8px 6px 12px}
+.orbit-hero{padding:104px 0 48px}
+.orbit-lede{font-size:16px;line-height:1.55;margin-top:16px}
+.orbit-actions{margin-top:20px;gap:8px}
+.orbit-actions .btn{min-height:48px;padding:12px 16px}
+.orbit-actions .btn--ghost{border:0;min-height:40px;padding:8px}
+.orbit-copy .sample-label{margin-top:20px;font-size:12px}
+.orbit-copy .orbit-hero-stats{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;padding-top:12px}
+.orbit-copy .orbit-hero-stat{display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:flex-end;padding:0;border:0;gap:6px}
+.orbit-hero-stat .stat-value{font-size:18px;white-space:nowrap}
+.orbit-hero-stat .stat-label{text-align:left}
+.statement{padding-block:64px;font-size:clamp(24px,8vw,36px)}
+.stage-caption{font-size:12px}
+.orbit-stage .stage-tab{padding-inline:8px}
+}
+@media(max-width:360px){.orbit-copy .orbit-title{font-size:30px}.orbit-hero-stat .stat-value{font-size:16px}.week-control{font-size:12px}}
