@@ -1,0 +1,137 @@
+[
+  {
+    "kind": "service",
+    "slug": "semantic-seo",
+    "title": "Semantic SEO & content planning",
+    "summary": "Connect services, products and customer questions across your site. Check for missing context, overlapping articles and outdated answers.",
+    "body": "A topic structure and content briefs with reader questions, supporting evidence and links to related pages.",
+    "category": "Core",
+    "rank": 0
+  },
+  {
+    "kind": "service",
+    "slug": "seo-audit",
+    "title": "Site audit & priorities",
+    "summary": "Find the issues affecting important pages first. We compare crawl data with Google Search Console and review the pages that bring in enquiries or sales.",
+    "body": "A list of affected URLs, recommended fixes and a plan ordered by impact and effort.",
+    "category": "Core",
+    "rank": 1
+  },
+  {
+    "kind": "service",
+    "slug": "technical-seo",
+    "title": "Technical SEO & site speed",
+    "summary": "Check crawl access, indexing, redirects, canonical tags, sitemaps and Core Web Vitals. Test important templates on mobile.",
+    "body": "A technical action list for your developer, with a test for each fix.",
+    "category": "Core",
+    "rank": 2
+  },
+  {
+    "kind": "service",
+    "slug": "keyword-research",
+    "title": "Keyword research & topic mapping",
+    "summary": "Compare search results and competitor coverage. Group related customer questions by intent and assign each group to a page.",
+    "body": "A keyword and topic map showing which URLs to keep, update, combine or create.",
+    "category": "Core",
+    "rank": 3
+  },
+  {
+    "kind": "service",
+    "slug": "on-page-seo",
+    "title": "On-page SEO & internal links",
+    "summary": "Review titles, headings, page copy and links between related pages. Make the next useful page easy to find.",
+    "body": "Suggested titles, copy edits and internal links with source and destination URLs.",
+    "category": "Core",
+    "rank": 4
+  },
+  {
+    "kind": "service",
+    "slug": "content-writing",
+    "title": "Content writing & refreshes",
+    "summary": "Use your expertise to draft service pages, guides and buying advice. Update stale claims and identify details that need your approval.",
+    "body": "Drafts for the agreed pages, with sources and a review checklist before publication.",
+    "category": "Core",
+    "rank": 5
+  },
+  {
+    "kind": "service",
+    "slug": "seo-reporting",
+    "title": "Measurement & reporting",
+    "summary": "Connect Search Console trends with GA4 events for enquiries or purchases. Check whether the important actions are recorded correctly.",
+    "body": "A baseline, an event test and a report showing what changed and what to try next.",
+    "category": "Core",
+    "rank": 6
+  },
+  {
+    "kind": "service",
+    "slug": "structured-data",
+    "title": "Structured data & rich results",
+    "summary": "Choose markup that matches visible content, such as product details or breadcrumbs. Check templates for missing or conflicting fields.",
+    "body": "JSON-LD examples and validation results for eligible pages. Search appearance can vary.",
+    "category": "Specialist",
+    "rank": 7
+  },
+  {
+    "kind": "service",
+    "slug": "local-seo",
+    "title": "Local SEO",
+    "summary": "Review your Google Business Profile, opening hours, service areas and location pages. Check how customers find directions or call.",
+    "body": "A profile checklist, location page recommendations and a plan to track calls and enquiries.",
+    "category": "Specialist",
+    "rank": 8
+  },
+  {
+    "kind": "service",
+    "slug": "ecommerce-seo",
+    "title": "Ecommerce SEO",
+    "summary": "Review category navigation, filtered URLs, product variants, stock status and product data. Trace the path from search to purchase.",
+    "body": "A category and product template review, indexation rules for filters and a purchase tracking check.",
+    "category": "Specialist",
+    "rank": 9
+  },
+  {
+    "kind": "service",
+    "slug": "ai-search",
+    "title": "AI search readiness",
+    "summary": "Review whether search engines can access your main content. Improve factual answers, original examples, author information and sources.",
+    "body": "Page edits and an evidence checklist. No promise of citations or placement in AI answers.",
+    "category": "Specialist",
+    "rank": 10
+  },
+  {
+    "kind": "service",
+    "slug": "website-migration",
+    "title": "Website migration",
+    "summary": "Plan changes before a redesign or domain move. Match old URLs to new pages and test redirects, internal links and indexing after launch.",
+    "body": "A redirect map, a launch checklist and a follow up review of search traffic.",
+    "category": "Specialist",
+    "rank": 11
+  },
+  {
+    "kind": "post",
+    "slug": "build-a-topic-map",
+    "title": "How to build a topic map around buying decisions",
+    "summary": "Start with a dining table shopper and follow the questions that lead from a room measurement to a product page.",
+    "body": "Imagine a buyer who knows the length of their dining room but has no idea which table will fit. Your store has thirty tables, seven buying guides and a search box. Where should this visitor land?\n\n## Start with the decision\n\nWrite down what the reader needs to decide before they can take the next step. For this shopper, the first question is about clearance. A category page full of product tiles cannot answer it on its own.\n\nA sizing guide can. It can ask for the usable length and width, show where to measure from, and explain how chair depth and walking space affect the choice. If the buyer still needs to measure, a simple diagram may be more useful than another paragraph.\n\n## Give each page one job\n\nTry these three rows in a spreadsheet. For each row, keep a question, a destination and a next action.\n\n- Will it fit? Send the reader to a sizing guide, then offer a filtered collection.\n- What seats six? Start with a comparison of shapes and widths, then link to suitable models.\n- Can this model extend? Answer on the product page using closed and extended dimensions.\n\nThe words overlap. The expected answers differ. If the same page can satisfy two queries without making a visitor hunt for the answer, keep those queries together.\n\n## Connect pages in both directions\n\nFrom a product page, link to the part of the guide that explains clearance. From the guide, send readers back to the collection that matches the decision. Descriptive anchors like “compare compact dining tables” tell the reader what to expect.\n\n## Test the route\n\nGive someone the room dimensions and ask them to choose a table. Watch where they stop. A missing measurement, an unclear filter or a dead end is a concrete revision for your map. Repeat the exercise after the change.",
+    "category": "Semantic SEO",
+    "rank": 12
+  },
+  {
+    "kind": "post",
+    "slug": "pages-missing-from-search",
+    "title": "A practical check for pages missing from search",
+    "summary": "Follow one important URL from discovery to indexing before you change a whole website.",
+    "body": "A service page can disappear from a report for several reasons. Start with the exact URL your customers should find. Save that address and the date before you change anything.\n\n## Check the destination\n\nOpen the page as a visitor. Check whether it lands on the address you expected. A redirect from an old URL to a relevant replacement can be intentional. A chain ending on the homepage deserves a closer look.\n\nRecord the final URL, its response status and the page title. If the page returns a successful status but displays an empty template, capture what a visitor actually sees.\n\n## Inspect the URL\n\nUse URL Inspection in Google Search Console. Compare the last crawl with your latest deployment. If the indexed version predates your fix, the live test can help you inspect the current response.\n\n- Check whether crawling is allowed.\n- Check for a noindex instruction in the page or response headers.\n- Compare the declared canonical with the version Google selected.\n\nIf Google selected another page, read both side by side. Can a visitor tell why each deserves its own URL?\n\n## Trace the discovery path\n\nBegin on the homepage and follow normal links to the page. If you can find it only through a site search, add a link from a related service or guide. Include the preferred URL in your sitemap when it belongs in search.\n\n## Keep a verification record\n\nWrite one row per issue with the URL, the observed problem, the change and the next check. After a recrawl, compare the status with your original record. An indexing request is a request, not a guarantee of inclusion.",
+    "category": "Technical SEO",
+    "rank": 13
+  },
+  {
+    "kind": "post",
+    "slug": "measure-seo-enquiries",
+    "title": "An email click is only the start of an enquiry",
+    "summary": "Use a simple measurement plan to separate interest, actual conversations and qualified leads.",
+    "body": "A visitor taps an email link, their email app opens and they leave without sending a message. The website saw a click. Your inbox received nothing. Calling both actions a lead makes it hard to tell which pages bring business.\n\n## Name the observable action\n\nFor an email link, record a contact_email_click event after analytics permission. For a form, wait until the server accepts and stores the enquiry before showing a success message. Avoid counting a button press when the form still contains errors.\n\n## Keep a separate business record\n\nAn inbox or CRM can tell you whether a real person contacted you. Keep the message, address and other identifying details out of analytics events. A small agency can start with a private log of the date, requested service and outcome.\n\n## Run three checks\n\n- Decline analytics and confirm the contact options still work.\n- Allow analytics, open an email link and close the draft without sending it. The event should describe a click.\n- Test a form with a missing field. A validation error must not produce a successful submission.\n\n## Review the gap\n\nLook at landing pages with strong interest and few enquiries. Does the copy say what happens after contact? Is there an alternative for visitors without a configured email app? Test one change at a time.\n\nTreat click counts and enquiry counts as different measures. A visitor may click twice, send later from another device or contact you without accepting analytics.",
+    "category": "Measurement",
+    "rank": 14
+  }
+]

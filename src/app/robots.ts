@@ -1,1 +1,1 @@
-export default function robots(){return {rules:{userAgent:"*",allow:"/"},sitemap:"https://www.fableseo.com/sitemap.xml"}}
+export default function robots(){return {rules:{userAgent:"*",allow:"/",disallow:process.env.FABLE_PREVIEW==="yes"?"/":["/admin","/manage"]},sitemap:"https://www.fableseo.com/sitemap.xml"}}

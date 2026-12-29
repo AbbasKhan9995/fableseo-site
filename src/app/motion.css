@@ -1,0 +1,53 @@
+@keyframes terrainWave{from{transform:translateY(-9px)}to{transform:translateY(9px)}}
+@keyframes radar{0%{r:9;opacity:1}100%{r:34;opacity:0}}
+@keyframes travel{to{stroke-dashoffset:-52}}
+@keyframes arrive{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes drawLines{from{opacity:.1;transform:translateY(24px)}to{opacity:1;transform:none}}
+.atlas .pauseMotion{font-size:12px;font-weight:600;padding:8px 12px;border:1px solid var(--line);border-radius:24px}
+.atlas [aria-current=page]{color:var(--accent)}
+.atlas .workLink{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:40px;background:#e9efff;border-radius:24px;margin-bottom:64px}
+.atlas .workLink h2{font-size:36px;margin-top:12px}
+.atlas .workIntro{padding:64px 0 40px;display:grid;grid-template-columns:58% 42%;align-items:end}
+.atlas .workIntro .eyebrow{grid-column:1/-1}
+.atlas .workIntro .intro{margin:0 0 12px}
+.atlas .workPanel{padding:32px;background:white;border-radius:24px;border:1px solid var(--line)}
+.atlas .workTop h2{font-size:32px;margin-top:8px}
+.atlas .sample,.atlas .workFoot{color:var(--muted);font-size:14px}
+.atlas .mapping{display:grid;grid-template-columns:65% 35%;align-items:center;margin:20px 0}
+.atlas .graph{position:relative;aspect-ratio:720/424;background:#f3f7ff;border-radius:16px;margin-right:24px}
+.graph svg{display:block;width:100%;height:100%}
+.graph .route{stroke:#93abe5;stroke-width:2;fill:none;stroke-dasharray:6 7}
+.graph .chosen{stroke:#204ce4;stroke-width:4;stroke-dasharray:14 12}
+.atlas .graph button,.hub{position:absolute;translate:-50% -50%;background:white;color:#142c67;font-size:14px;font-weight:600;border:1px solid #bbcaef;border-radius:32px;padding:12px 20px;white-space:nowrap}
+.atlas .graph button[aria-pressed=true]{background:#204ce4;color:white;box-shadow:0 0 0 6px #204ce41a}
+.atlas .hub{left:50%;top:50%;background:#142144;color:white;padding:16px 24px}
+.atlas .insight{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;background:#102450;color:#fff;border-radius:16px;padding:32px}
+.atlas .insight h3,.atlas .auditNote h3{font-size:24px;line-height:1.22;margin:16px 0}
+.atlas .insight p,.atlas .insight .small,.atlas .insight .anchor{color:#c5d7f9}
+.atlas .insight p{font-size:14px}
+.atlas .insight code{display:block;color:#fff;font:14px Manrope,system-ui;overflow-wrap:anywhere;margin-top:16px}
+.atlas .anchor{font-size:12px;margin:20px 0 4px}
+.atlas .nextTopic{align-self:start;color:#fff;margin-top:24px;border-bottom:1px solid #8db0ff;font-size:14px;padding:4px 0}
+.atlas .study{background:white;padding:80px 0;margin-bottom:80px}
+.atlas .real{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.atlas .auditTabs button{padding:16px;display:flex;justify-content:space-between;width:100%;border-radius:12px;font-weight:600}
+.atlas .auditTabs button[aria-pressed=true]{background:#204ce4;color:white}
+.atlas .auditNote{padding:48px;background:#edf2ff;border-radius:24px}
+.atlas .auditNote h3{font-size:32px}
+.atlas .auditNote a{display:inline-block;color:var(--accent);margin-top:24px;font-weight:600}
+@media(max-width:960px){.atlas .mapping,.atlas .real,.atlas .workIntro{display:block}.atlas .graph{margin:0 0 16px}.atlas .workIntro .intro{margin-top:16px}.atlas .auditNote{margin-top:24px}.atlas .workLink{align-items:start;flex-direction:column}.atlas .workIntro{padding:40px 0 24px}}
+@media(max-width:640px){.atlas .workPanel{padding:12px}.atlas .workTop{padding:12px 4px;gap:8px}.atlas .workTop h2{font-size:24px}.atlas .sample,.atlas .workFoot{font-size:12px}.atlas .mapping{margin-top:8px}.atlas .graph{aspect-ratio:1.33}.atlas .graph svg{position:absolute;inset:0}.atlas .graph button,.atlas .hub{font-size:12px;padding:12px 8px}.atlas .workLink,.atlas .insight,.atlas .auditNote{padding:24px}.atlas .workLink h2,.atlas .auditNote h3{font-size:24px}.atlas .workFoot{flex-wrap:nowrap;gap:4px}.atlas .workFoot button{flex:none}.atlas .study{padding:48px 0;margin-bottom:48px}}
+@media(max-width:375px){.atlas .graph button,.atlas .hub{padding:12px 4px;font-size:11px}}
+@media(prefers-reduced-motion:no-preference){
+.atlas .terrain polyline{animation:terrainWave 2.8s ease-in-out infinite alternate}
+.atlas .mesh{animation:drawLines .7s var(--ease)}
+.atlas .beacon{animation:radar 2.2s var(--ease) infinite}
+.atlas .route{animation:travel 4s linear infinite}
+.atlas .chosen{animation-duration:1.5s}
+.atlas .paused *{animation-play-state:paused!important}
+.atlas .noteIn,.atlas .workIntro,.atlas .workPanel,.atlas .copy{animation:arrive .7s var(--ease) both}
+.atlas .workPanel{animation-delay:.12s}
+.atlas .motionReady:not(span){opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.atlas .motionReady.lit:not(span){opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){.atlas .pauseMotion{display:none}}

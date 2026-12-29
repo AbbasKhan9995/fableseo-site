@@ -27,3 +27,6 @@ yarn-error.log*
 
 # local workspace metadata
 .mlai/
+
+.fable-preview.sqlite*
+.env.local

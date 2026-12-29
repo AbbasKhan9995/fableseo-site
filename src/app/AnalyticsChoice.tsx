@@ -19,7 +19,7 @@ export default function AnalyticsChoice(){
  const [open,setOpen]=useState(false);
  const [enabled,setEnabled]=useState(false);
  useEffect(()=>{
-   let choice=null;
+   if(location.pathname.startsWith("/admin"))return;let choice=null;
    try{choice=localStorage.getItem(key)}catch{}
    setOpen(!choice);
    setEnabled(choice==="yes");

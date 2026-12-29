@@ -2,6 +2,7 @@
 import {useState, useEffect, useMemo} from "react";
 
 export default function SearchMap(){
+  const [paused,setPaused]=useState(false);
   const [mode,setMode]=useState(0);
   const [ready,setReady]=useState(false);
   useEffect(()=>{
@@ -9,7 +10,8 @@ export default function SearchMap(){
     const menu=document.querySelector<HTMLDetailsElement>(".atlas .menu");
     function close(){if(menu) menu.open=false}
     menu?.querySelector("nav")?.addEventListener("click",close);
-    const words=document.querySelectorAll(".statement span");
+    const words=document.querySelectorAll(".statement span,.workLink,.listing details,.guide article,.contact");
+    words.forEach(el=>el.classList.add("motionReady"));
     const observer=new IntersectionObserver(entries=>{
       for(const e of entries) if(e.isIntersecting){e.target.classList.add("lit");observer.unobserve(e.target)}
     });
@@ -29,18 +31,18 @@ export default function SearchMap(){
   const lines=useMemo(()=>Array.from({length:92},(_,i)=>{
     let y=i*5,margin=Math.abs(228-y)*.45,points=[];
     for(let x=margin;x<=600-margin;x+=3)points.push(x.toFixed(1)+","+height(x,y).toFixed(1));
-    return <polyline key={i} points={points.join(" ")} stroke="#204ce4" strokeWidth="1.45" fill="none"/>;
+    return <polyline style={{animationDelay:(-i*.052)+"s"}} key={i} points={points.join(" ")} stroke="#204ce4" strokeWidth="1.45" fill="none"/>;
   }),[mode]);
-  return <div className="visual" id="visual">
+  return <div className={"visual terrain"+(paused?" paused":"")} id="visual">
     <svg role="img" aria-label={"Illustrative search terrain, "+labels[mode]} viewBox="0 -45 600 560">
-      {ready && lines}
+      {ready && <g key={mode} className="mesh">{lines}</g>}
       <g transform={"translate("+x+" "+height(x,y).toFixed(1)+")"}>
-        <path d="M0 0V-68" stroke="#15234a" strokeWidth="2"/><circle r="10" fill="#183dce" stroke="white" strokeWidth="4"/>
+        <path d="M0 0V-68" stroke="#15234a" strokeWidth="2"/><circle className="beacon" r="10" fill="none" stroke="#204ce4" strokeWidth="2"/><circle r="10" fill="#183dce" stroke="white" strokeWidth="4"/>
         <rect x="-104" y="-100" width="208" height="48" rx="24" fill="#142144"/>
         <text fill="white" textAnchor="middle" y="-69" fontSize="18">{labels[mode]}</text>
       </g>
     </svg>
-    <div className="row legend"><div className="tabs">{names.map((name,i)=><button key={name} aria-pressed={i===mode} onClick={()=>setMode(i)}>{name}</button>)}</div><span>Illustration · Week 12</span></div>
-    <a className="demo" href="/model">Explore the 3D model ↗</a>
+    <div className="row legend"><div className="tabs">{names.map((name,i)=><button key={name} aria-pressed={i===mode} onClick={()=>setMode(i)}>{name}</button>)}</div><button className="pauseMotion" onClick={()=>setPaused(!paused)}>{paused?"Play motion":"Pause motion"}</button></div>
+    <a className="demo" href="/model">Sample data · Explore the 3D model ↗</a>
   </div>
 }
