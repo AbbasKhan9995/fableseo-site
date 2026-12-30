@@ -80,47 +80,6 @@ export function mountTorch(){
     return { w: w, h: h };
   }
 
-  /* Draw the dot cloud. probabilityAt(x, y) returns the lit
-     probability for a cell center; only cells inside the box are
-     visited. Dots are crisp opaque circles, jittered off the lattice
-     so no rows show, grouped into color buckets for one fill each. */
-  function drawDots(ctx, w, h, pal, seed, t, alpha, box, probabilityAt){
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    if(alpha <= 0.003) return;
-    var paths = [];
-    for(var i = 0; i < 24; i++) paths.push(new Path2D());
-    var ix0 = Math.max(0, Math.floor(box.x0 / CELL));
-    var iy0 = Math.max(0, Math.floor(box.y0 / CELL));
-    var ix1 = Math.min(Math.ceil(w / CELL), Math.ceil(box.x1 / CELL));
-    var iy1 = Math.min(Math.ceil(h / CELL), Math.ceil(box.y1 / CELL));
-    for(var iy = iy0; iy < iy1; iy++){
-      var cy = iy * CELL + CELL / 2;
-      for(var ix = ix0; ix < ix1; ix++){
-        var cx = ix * CELL + CELL / 2;
-        var p = probabilityAt(cx, cy);
-        if(p <= 0.004) continue;
-        if(noise(ix, iy, t, seed) >= threshold(p)) continue;
-        var jx = (hash(ix, iy, 7919, seed) - 0.5) * 1.5;
-        var jy = (hash(ix, iy, 104729, seed) - 0.5) * 1.5;
-        var r = 0.82 + hash(ix, iy, 1299709, seed) * 0.20;  /* 1.64-2.04px dots */
-        var b = noise(ix, iy, t, seed + 101);
-        var bucket = Math.min(23, Math.floor(Math.pow(b, 0.62) * 24));
-        var path = paths[bucket];
-        path.moveTo(cx + jx + r, cy + jy);
-        path.arc(cx + jx, cy + jy, r, 0, 6.283185307179586);
-      }
-    }
-    ctx.globalAlpha = alpha;
-    for(var j = 0; j < 24; j++){
-      ctx.fillStyle = pal.colors[j];
-      ctx.fill(paths[j]);
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  /* Faint radial tint under the dots, center mean matching the
-     original (e.g. Plus #0a1221 over the #06090f base). */
   function drawHalo(ctx, x, y, radius, pal, alpha){
     if(alpha <= 0.003) return;
     var g = ctx.createRadialGradient(x, y, 0, x, y, radius);
@@ -161,24 +120,37 @@ export function mountTorch(){
 
   function isActive(p){ return p.hover || p.touch || (p.focus && !plans.some(q=>q.hover||q.touch)); }
 
-  function renderPlan(p, t){
-    var s = sizeCanvas(p.cv); p.w = s.w; p.h = s.h;
-    var scale = p.w < 390 ? 0.9 : 1;        /* ~135px torch on phones */
-    var cx = p.cx, cy = p.cy, reach = 182 * scale;
-    drawDots(p.ctx, p.w, p.h, p.pal, p.seed, t, p.alpha,
-      { x0: cx - reach, y0: cy - reach, x1: cx + reach, y1: cy + reach },
-      function(x, y){
-        var dx = x - cx, dy = y - cy;
-        return torchProbability(Math.sqrt(dx * dx + dy * dy) / scale);
-      });
-    if(p.alpha > 0.003){
-      p.ctx.save();
-      p.ctx.globalCompositeOperation = "destination-over";
-      drawHalo(p.ctx, cx, cy, 155 * scale, p.pal, p.alpha);
-      p.ctx.restore();
-    }
-  }
 
+  // A fixed card-wide grain field with a vertical density falloff.
+  function renderPlan(p,t){
+    const {w,h}=sizeCanvas(p.cv), W=p.cv.width,H=p.cv.height;
+    p.w=w;p.h=h;
+    if(!p.field||p.field.width!==W||p.field.height!==H){
+      const image=p.ctx.createImageData(W,H), dots=[];
+      const color=p.cv.dataset.palette==='blue'?[62,132,251]:p.cv.dataset.palette==='purple'?[148,100,251]:[191,203,230];
+      for(let j=0;j<h/2.65;j++){
+        const v=j*2.65/h, density=.78*Math.pow(1-v,1.6);
+        for(let i=0;i<w/2.65;i++){
+          if(hash(i,j,1,p.seed)>density)continue;
+          const x=Math.floor((i*2.65+hash(i,j,2,p.seed)*1.45)*DPR);
+          const y=Math.floor((j*2.65+hash(i,j,3,p.seed)*1.45)*DPR);
+          const a=(.045+.42*Math.pow(hash(i,j,4,p.seed),2.6))*(1-.53*v);
+          const size=Math.max(1,Math.round((.78+.82*hash(i,j,5,p.seed))*DPR));
+          const phase=hash(i,j,6,p.seed)*6.283;
+          for(let dy=0;dy<size&&y+dy<H;dy++)for(let dx=0;dx<size&&x+dx<W;dx++){
+            const k=4*((y+dy)*W+x+dx);
+            image.data.set(color,k);dots.push([k+3,a*255,phase]);
+          }
+        }
+      }
+      p.field=image;p.dots=dots;
+    }
+    const pixels=p.field.data;
+    for(const [k,a,phase] of p.dots){
+      pixels[k]=a*p.alpha*(reduced?1:1+.28*Math.sin(t*2.3+phase)+.15*Math.sin(t*3.7-phase*4));
+    }
+    p.ctx.putImageData(p.field,0,0);
+  }
   function clearPlan(p){
     var s = sizeCanvas(p.cv); p.w = s.w; p.h = s.h;
     p.ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -357,18 +329,18 @@ export function mountTorch(){
     plans.forEach(function(p){
       var active = isActive(p);
       if(reduced){
-        p.alpha = 0;
+        p.alpha = active ? 1 : 0;
         if(active){ p.cx = p.tx; p.cy = p.ty; renderPlan(p, 0); }
         else if(p.alpha === 0) clearPlan(p);
         return;
       }
-      /* asymmetric fade: slow premium in (~800ms ease-out),
+      /* asymmetric fade: soft entry,
          fast out (<=300ms); sweeping cross-fades the two columns */
       if(active){
-        p.alpha += (1 - p.alpha) * (1 - Math.exp(-dt / 240));
+        p.alpha += (1 - p.alpha) * (1 - Math.exp(-dt / 120));
         if(p.alpha > 0.995) p.alpha = 1;
       } else {
-        p.alpha *= Math.exp(-dt / 85);
+        p.alpha *= Math.exp(-dt / 62);
         if(p.alpha < 0.045 || plans.some(q=>q!==p && isActive(q))) p.alpha = 0;
       }
       if(active || p.alpha > 0){

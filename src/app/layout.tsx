@@ -12,5 +12,6 @@ import "./motion.css";
 import "./fonts.css";
 import "./reference.css";
 import "./dark.css";
+import "./muse.css";
 export const metadata={...(process.env.FABLE_PREVIEW==="yes"?{robots:{index:false,follow:false}}:{}),verification:{google:"uY7wxODqIrjIdbolBI7yCkIUK_ipHo6vka1nrins688"},metadataBase:new URL("https://www.fableseo.com"),applicationName:"FableSEO"};
 export default function Layout({children}:{children:ReactNode}){return <html lang="en"><body>{children}{process.env.FABLE_PREVIEW!=="yes"&&<AnalyticsChoice/>}</body></html>}
